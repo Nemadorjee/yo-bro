@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Demo - Candidate Applications</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136986",
+                        "primary-dark": "#0e4f66",
+                        "background-light": "#fafafa",
+                        "background-dark": "#1a1f23",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#242a30",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    boxShadow: {
+                        "card": "0px 1px 3px rgba(0,0,0,0.08)",
+                        "card-hover": "0px 4px 12px rgba(19, 105, 134, 0.08)",
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200 antialiased overflow-hidden">
+    <div class="flex h-screen w-full overflow-hidden">
+        <!-- Side Navigation -->
+        <aside
+            class="w-72 flex-shrink-0 border-r border-slate-200 dark:border-slate-700 bg-surface-light dark:bg-surface-dark flex flex-col h-full z-20">
+            <div class="p-6 pb-2">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="bg-primary/10 p-2 rounded-lg">
+                        <span class="material-symbols-outlined text-primary text-3xl">globe_asia</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Demo</h1>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Admin
+                            Portal</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto px-4 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 text-primary border-l-4 border-primary transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined fill-1">group</span>
+                    <span class="text-sm font-bold">Candidates</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 border-l-4 border-transparent transition-all group"
+                    href="#">
+                    <span class="material-symbols-outlined group-hover:text-primary transition-colors">work</span>
+                    <span class="text-sm font-medium">Positions</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 border-l-4 border-transparent transition-all group"
+                    href="#">
+                    <span
+                        class="material-symbols-outlined group-hover:text-primary transition-colors">flight_takeoff</span>
+                    <span class="text-sm font-medium">Placements</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 border-l-4 border-transparent transition-all group"
+                    href="#">
+                    <span
+                        class="material-symbols-outlined group-hover:text-primary transition-colors">description</span>
+                    <span class="text-sm font-medium">Reports</span>
+                </a>
+                <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-700">
+                    <p class="px-3 text-xs font-semibold text-slate-400 uppercase mb-2 tracking-wider">System</p>
+                    <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 border-l-4 border-transparent transition-all group"
+                        href="#">
+                        <span
+                            class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                    <div class="size-10 rounded-full bg-cover bg-center"
+                        data-alt="Admin user profile picture showing a smiling man"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDLGZuL6w--0BqLSVynXly_4po7TJb13KikCevisYPB0Whs1XbVYhxpWAdbnQb_00hsVu4teKIwOPSOfoE3teTjB76_NK1l_IwM5nObD9qwtr8YM0HdpTBwgCkX-AAT1Sh974pwNGRJ3n186ekC-_0_BY6B7rbcKY-4iBQs1XfFFvC_Ey6tjMW58OFqTqUpxmPZlBxvM_s7Qv1xtUxb6fWKmKYgeff0u9EBQZiF3ZD2tt0ja40DD1wMopaOeQEXGLUfCcrD1Nj1vPUd");'>
+                    </div>
+                    <div class="overflow-hidden">
+                        <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Ahmed Al-Sayed</p>
+                        <p class="text-xs text-slate-500 truncate">Senior Recruiter</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col h-full relative overflow-hidden">
+            <!-- Top Header -->
+            <header
+                class="flex-shrink-0 h-16 bg-surface-light dark:bg-surface-dark border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-8 z-10">
+                <div class="flex items-center gap-4 text-slate-400">
+                    <span class="material-symbols-outlined">menu_open</span>
+                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+                    <span class="text-sm font-medium text-slate-500 dark:text-slate-400">Dashboard / Applications</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border border-white dark:border-slate-800"></span>
+                    </button>
+                    <button class="p-2 text-slate-500 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">help</span>
+                    </button>
+                </div>
+            </header>
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-8">
+                <div class="max-w-7xl mx-auto flex flex-col gap-6">
+                    <!-- Page Heading -->
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div class="flex flex-col gap-1">
+                            <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Candidate
+                                Applications</h2>
+                            <p class="text-slate-500 dark:text-slate-400 font-medium">Managing <span
+                                    class="text-primary font-bold">1,240 active applications</span> for Gulf region
+                                projects</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+                                <span class="material-symbols-outlined text-[20px]">file_upload</span>
+                                Import CSV
+                            </button>
+                            <button
+                                class="flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20">
+                                <span class="material-symbols-outlined text-[20px]">download</span>
+                                Export Report
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Search & Filter Bar -->
+                    <div
+                        class="bg-surface-light dark:bg-surface-dark p-1 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 flex flex-wrap lg:flex-nowrap items-center gap-2">
+                        <!-- Search Input -->
+                        <div class="flex-1 min-w-[300px] relative group">
+                            <span
+                                class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+                            <input
+                                class="w-full pl-12 pr-4 py-3 bg-transparent border-none focus:ring-0 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 font-medium h-12"
+                                placeholder="Search by name, phone, or passport..." type="text" />
+                        </div>
+                        <!-- Divider -->
+                        <div class="hidden lg:block w-px h-8 bg-slate-200 dark:bg-slate-700 mx-2"></div>
+                        <!-- Filter Chips -->
+                        <div class="flex items-center gap-2 overflow-x-auto px-2 py-1 scrollbar-hide">
+                            <button
+                                class="whitespace-nowrap px-4 py-1.5 rounded-lg bg-primary text-white text-sm font-bold shadow-md shadow-primary/20">All
+                                Candidates</button>
+                            <button
+                                class="whitespace-nowrap px-4 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors flex items-center gap-2">
+                                New
+                                <span
+                                    class="bg-slate-300 dark:bg-slate-600 text-slate-700 dark:text-slate-200 text-[10px] px-1.5 py-0.5 rounded-full">42</span>
+                            </button>
+                            <button
+                                class="whitespace-nowrap px-4 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors flex items-center gap-2">
+                                Shortlisted
+                                <span
+                                    class="bg-slate-300 dark:bg-slate-600 text-slate-700 dark:text-slate-200 text-[10px] px-1.5 py-0.5 rounded-full">18</span>
+                            </button>
+                            <button
+                                class="whitespace-nowrap px-4 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">Interviewing</button>
+                            <button
+                                class="whitespace-nowrap px-4 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">Rejected</button>
+                        </div>
+                        <!-- Filter Button -->
+                        <button
+                            class="ml-auto px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined">filter_list</span>
+                        </button>
+                    </div>
+                    <!-- List Header -->
+                    <div class="grid grid-cols-12 gap-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                        <div class="col-span-4">Candidate Profile</div>
+                        <div class="col-span-3">Applied Position</div>
+                        <div class="col-span-2">Date Applied</div>
+                        <div class="col-span-2">Status</div>
+                        <div class="col-span-1 text-right">Actions</div>
+                    </div>
+                    <!-- Card Rows Container -->
+                    <div class="flex flex-col gap-3">
+                        <!-- Row 1: New -->
+                        <div
+                            class="group bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-card hover:shadow-card-hover border border-transparent hover:border-primary/20 transition-all duration-200 grid grid-cols-12 gap-4 items-center">
+                            <!-- Profile -->
+                            <div class="col-span-4 flex items-center gap-4">
+                                <div class="relative">
+                                    <div class="size-12 rounded-full bg-cover bg-center border border-slate-100 dark:border-slate-700"
+                                        data-alt="Portrait of Rahul Sharma candidate"
+                                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3arw7nQrC1g_j9rMndRkKDXj0r6-w1RDxo_UvF2rFt8II2mS44tHfap2zlqq2SGaXWeev_HWIfTYvvXN0iaFYi3xiiv-UWPD5t05JHgHXSXS4eYJ4zbX-0u0p6htMeUbJcaZ_nmfhaiqB6o-ROP4idO_TaqhVTwcqL5MzdzNiAwNn02ELc_R0x4aKJNtUKC9palS1LqgJmIDwCQJjDPBMo6Ej015LqI7ii2UKqQ_dkw83rTDWuLBKbGiWtcHJvrpZXyP9_bFev6zg");'>
+                                    </div>
+                                    <div
+                                        class="absolute -bottom-1 -right-1 bg-green-500 size-3 rounded-full border-2 border-white dark:border-slate-800">
+                                    </div>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3
+                                        class="text-base font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                        Rahul Sharma</h3>
+                                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                                        <span class="flex items-center gap-1"><span
+                                                class="material-symbols-outlined text-[14px]">call</span> +91 98765
+                                            43210</span>
+                                        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                        <span>IND</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Position -->
+                            <div class="col-span-3">
+                                <p class="text-sm font-bold text-slate-800 dark:text-slate-200">HVAC Technician</p>
+                                <div class="flex items-center gap-1 mt-1">
+                                    <span class="material-symbols-outlined text-xs text-primary">apartment</span>
+                                    <p class="text-xs text-primary font-medium">Qatar Metro Project</p>
+                                </div>
+                            </div>
+                            <!-- Date -->
+                            <div class="col-span-2">
+                                <p class="text-sm text-slate-600 dark:text-slate-400 font-medium">Oct 24, 2023</p>
+                                <p class="text-xs text-slate-400">2 days ago</p>
+                            </div>
+                            <!-- Status -->
+                            <div class="col-span-2">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs font-bold border border-teal-100 dark:border-teal-800">
+                                    <span class="size-1.5 rounded-full bg-teal-500 animate-pulse"></span>
+                                    New
+                                </span>
+                            </div>
+                            <!-- Actions -->
+                            <div class="col-span-1 flex justify-end">
+                                <div
+                                    class="flex items-center gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                                    <button
+                                        class="size-8 flex items-center justify-center rounded-lg hover:bg-primary/10 text-slate-400 hover:text-primary transition-colors"
+                                        title="Open CV">
+                                        <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                    </button>
+                                    <button
+                                        class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                        title="Options">
+                                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Row 2: Shortlisted -->
+                        <div
+                            class="group bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-card hover:shadow-card-hover border border-transparent hover:border-primary/20 transition-all duration-200 grid grid-cols-12 gap-4 items-center">
+                            <div class="col-span-4 flex items-center gap-4">
+                                <div class="relative">
+                                    <div class="size-12 rounded-full bg-cover bg-center border border-slate-100 dark:border-slate-700"
+                                        data-alt="Portrait of Sarah Jenkins candidate"
+                                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAbiywYd_i5nJYwObec7HYx383m7cRMDZItzRYrTB4rbpWLU-qgekPWIeNUCoRZalRrwFl3_wQxRH2kOR0joeXxZojOxSXtGfRZkzRqw0fD8YdfjLz0DGp90i9bZJZy4gpExs4qHbJO7-rZEhBfR_E4azYGluidmjK6Mt4rjp86xRqR77jkXOPH8t5pUBYntjYRbFhe1Rd9rFlGd4f6-TKqpomFv8LyMxT4h7UIUy111pYcVohDQSo9apLaFQCS7_I9l-1Zlr4_9q8e");'>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3
+                                        class="text-base font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                        Sarah Jenkins</h3>
+                                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                                        <span class="flex items-center gap-1"><span
+                                                class="material-symbols-outlined text-[14px]">call</span> +44 7700
+                                            900077</span>
+                                        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                        <span>UK</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-3">
+                                <p class="text-sm font-bold text-slate-800 dark:text-slate-200">Site Safety Officer</p>
+                                <div class="flex items-center gap-1 mt-1">
+                                    <span class="material-symbols-outlined text-xs text-primary">apartment</span>
+                                    <p class="text-xs text-primary font-medium">Dubai Expo Expansion</p>
+                                </div>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-sm text-slate-600 dark:text-slate-400 font-medium">Oct 20, 2023</p>
+                                <p class="text-xs text-slate-400">6 days ago</p>
+                            </div>
+                            <div class="col-span-2">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-100 dark:border-emerald-800">
+                                    <span class="material-symbols-outlined text-[14px]">check</span>
+                                    Shortlisted
+                                </span>
+                            </div>
+                            <div class="col-span-1 flex justify-end">
+                                <div
+                                    class="flex items-center gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                                    <button
+                                        class="size-8 flex items-center justify-center rounded-lg hover:bg-primary/10 text-slate-400 hover:text-primary transition-colors"
+                                        title="Open CV">
+                                        <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                    </button>
+                                    <button
+                                        class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                        title="Options">
+                                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Row 3: Rejected -->
+                        <div
+                            class="group bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-card hover:shadow-card-hover border border-transparent hover:border-primary/20 transition-all duration-200 grid grid-cols-12 gap-4 items-center opacity-75 hover:opacity-100">
+                            <div class="col-span-4 flex items-center gap-4">
+                                <div class="relative">
+                                    <div
+                                        class="size-12 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-500 font-bold text-lg">
+                                        MK</div>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3
+                                        class="text-base font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                        Mohammed Khan</h3>
+                                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                                        <span class="flex items-center gap-1"><span
+                                                class="material-symbols-outlined text-[14px]">call</span> +92 300
+                                            1234567</span>
+                                        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                        <span>PAK</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-3">
+                                <p class="text-sm font-bold text-slate-800 dark:text-slate-200">Heavy Vehicle Driver</p>
+                                <div class="flex items-center gap-1 mt-1">
+                                    <span class="material-symbols-outlined text-xs text-slate-400">apartment</span>
+                                    <p class="text-xs text-slate-400 font-medium">Logistics Hub A</p>
+                                </div>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-sm text-slate-600 dark:text-slate-400 font-medium">Oct 18, 2023</p>
+                                <p class="text-xs text-slate-400">1 week ago</p>
+                            </div>
+                            <div class="col-span-2">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-xs font-bold border border-rose-100 dark:border-rose-800">
+                                    <span class="material-symbols-outlined text-[14px]">close</span>
+                                    Rejected
+                                </span>
+                            </div>
+                            <div class="col-span-1 flex justify-end">
+                                <div
+                                    class="flex items-center gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                                    <button
+                                        class="size-8 flex items-center justify-center rounded-lg hover:bg-primary/10 text-slate-400 hover:text-primary transition-colors"
+                                        title="Open CV">
+                                        <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                    </button>
+                                    <button
+                                        class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                        title="Options">
+                                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Row 4: Interviewing -->
+                        <div
+                            class="group bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-card hover:shadow-card-hover border border-transparent hover:border-primary/20 transition-all duration-200 grid grid-cols-12 gap-4 items-center">
+                            <div class="col-span-4 flex items-center gap-4">
+                                <div class="relative">
+                                    <div class="size-12 rounded-full bg-cover bg-center border border-slate-100 dark:border-slate-700"
+                                        data-alt="Portrait of David Chen candidate"
+                                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAgyt-SVwJgtsFWaz0EEyTzfs0pXl9u4bLHweIAQS3AROiXKks67z6wQO7R-k_FVTYsLCiMMPPMtwG5mptWpTBLLOFlBOuqaqEJLnNcUulqPMmCPQh0BhH7Y50s8pHJPdNgRRq1laBzIKK8vgDf48uDbVYZlfAHzBvjbvuNmcGbSRE-Kc_fsZeB_opF8BVzcHriCWq7wolYlK9e9VeH8blMiaBhZuNKg0X3zi6lnGeN4ImEhKRxOnMoIS9pZyxCCEko2nnOOZjxibEq");'>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3
+                                        class="text-base font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                        David Chen</h3>
+                                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                                        <span class="flex items-center gap-1"><span
+                                                class="material-symbols-outlined text-[14px]">call</span> +65 9123
+                                            4567</span>
+                                        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                        <span>SIN</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-3">
+                                <p class="text-sm font-bold text-slate-800 dark:text-slate-200">Civil Engineer</p>
+                                <div class="flex items-center gap-1 mt-1">
+                                    <span class="material-symbols-outlined text-xs text-primary">apartment</span>
+                                    <p class="text-xs text-primary font-medium">Riyadh Infrastructure</p>
+                                </div>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-sm text-slate-600 dark:text-slate-400 font-medium">Oct 15, 2023</p>
+                                <p class="text-xs text-slate-400">1 week ago</p>
+                            </div>
+                            <div class="col-span-2">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-bold border border-amber-100 dark:border-amber-800">
+                                    <span class="material-symbols-outlined text-[14px]">video_call</span>
+                                    Interviewing
+                                </span>
+                            </div>
+                            <div class="col-span-1 flex justify-end">
+                                <div
+                                    class="flex items-center gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                                    <button
+                                        class="size-8 flex items-center justify-center rounded-lg hover:bg-primary/10 text-slate-400 hover:text-primary transition-colors"
+                                        title="Open CV">
+                                        <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                    </button>
+                                    <button
+                                        class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                        title="Options">
+                                        <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pagination -->
+                    <div
+                        class="flex items-center justify-between border-t border-slate-200 dark:border-slate-700 pt-6 mt-2">
+                        <p class="text-sm text-slate-500">Showing <span
+                                class="font-bold text-slate-900 dark:text-white">1-10</span> of <span
+                                class="font-bold text-slate-900 dark:text-white">1,240</span> results</p>
+                        <div class="flex items-center gap-2">
+                            <button
+                                class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50"
+                                disabled="">Previous</button>
+                            <div class="flex items-center gap-1">
+                                <button
+                                    class="size-8 flex items-center justify-center rounded-lg bg-primary text-white text-sm font-bold">1</button>
+                                <button
+                                    class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium">2</button>
+                                <button
+                                    class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium">3</button>
+                                <span class="text-slate-400">...</span>
+                                <button
+                                    class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium">124</button>
+                            </div>
+                            <button
+                                class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    </div>
+    <footer
+        class="text-center py-4 text-sm text-slate-500 dark:text-slate-400 bg-surface-light dark:bg-surface-dark border-t border-slate-200 dark:border-slate-700">
+        Designed by Nema Technologies ❤️
+    </footer>
+</body>
+
+</html>

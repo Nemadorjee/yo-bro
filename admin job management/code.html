@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Job Management - Demo</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2e386b",
+                        "background-light": "#f9fafa",
+                        "surface": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+</head>
+
+<body class="bg-background-light font-display text-slate-800">
+    <header class="bg-white border-b border-slate-200 p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-primary">Demo Admin</h1>
+            <a href="../admin dashboard/code.html" class="text-sm font-bold text-slate-500 hover:text-primary">Back to
+                Dashboard</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-8">
+        <h1 class="text-3xl font-bold mb-8">Job Management</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Add Job Form -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                <h2 class="text-xl font-bold mb-6 text-primary">Add New Job</h2>
+                <form id="addJobForm" class="space-y-4">
+                    <input id="title" placeholder="Job Title"
+                        class="w-full p-3 rounded-lg bg-slate-50 border-transparent focus:bg-white focus:border-primary focus:ring-0"
+                        required>
+                    <input id="company" placeholder="Company Name"
+                        class="w-full p-3 rounded-lg bg-slate-50 border-transparent focus:bg-white focus:border-primary focus:ring-0"
+                        required>
+                    <input id="location" placeholder="Location"
+                        class="w-full p-3 rounded-lg bg-slate-50 border-transparent focus:bg-white focus:border-primary focus:ring-0"
+                        required>
+                    <input id="salary" placeholder="Salary"
+                        class="w-full p-3 rounded-lg bg-slate-50 border-transparent focus:bg-white focus:border-primary focus:ring-0"
+                        required>
+                    <textarea id="description" placeholder="Description"
+                        class="w-full p-3 rounded-lg bg-slate-50 border-transparent focus:bg-white focus:border-primary focus:ring-0 h-32"></textarea>
+                    <button type="submit"
+                        class="w-full bg-primary hover:bg-opacity-90 text-white font-bold py-3 rounded-xl shadow-md transition-all">Add
+                        Job</button>
+                </form>
+            </div>
+
+            <!-- Job List -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                <h2 class="text-xl font-bold mb-6 text-primary">Existing Jobs</h2>
+                <div id="jobList" class="space-y-3 max-h-[600px] overflow-y-auto">
+                    <p class="text-slate-400 text-center py-4">Loading jobs...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-12 py-6 text-center text-sm text-gray-400 border-t border-slate-200 bg-white">
+        Designed by Nema Technologies ❤️
+    </footer>
+
+    <script type="module">
+        import { db } from "../assets/js/firebase-config.js";
+        import { collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const form = document.getElementById('addJobForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = 'Adding...';
+
+            const title = document.getElementById('title').value;
+            const company = document.getElementById('company').value;
+            const location = document.getElementById('location').value;
+            const salary = document.getElementById('salary').value;
+            const description = document.getElementById('description').value;
+
+            try {
+                await addDoc(collection(db, "jobs"), {
+                    title, company, location, salary, description,
+                    createdAt: new Date()
+                });
+                form.reset();
+                alert('Job Added Successfully!');
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                alert('Error adding job: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = originalText;
+            }
+        });
+
+        const list = document.getElementById('jobList');
+        // Real-time listener
+        onSnapshot(collection(db, "jobs"), (snapshot) => {
+            list.innerHTML = '';
+            if (snapshot.empty) {
+                list.innerHTML = '<p class="text-slate-400 text-center py-4">No jobs found.</p>';
+                return;
+            }
+            snapshot.forEach((docSnap) => {
+                const job = docSnap.data();
+                const item = document.createElement('div');
+                item.className = "flex justify-between items-center p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors group";
+                item.innerHTML = `
+                    <div>
+                        <div class="font-bold text-slate-800">${job.title}</div>
+                        <div class="text-xs text-slate-500">${job.company} • ${job.location}</div>
+                        <div class="text-xs text-slate-500 mt-1">${job.salary}</div>
+                    </div>
+                    <button class="text-red-400 hover:text-red-600 font-bold p-2 opacity-0 group-hover:opacity-100 transition-opacity delete-btn" data-id="${docSnap.id}">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    if (confirm('Delete this job?')) {
+                        await deleteDoc(doc(db, "jobs", id));
+                    }
+                });
+            });
+        }, (error) => {
+            console.error("Error getting documents: ", error);
+            list.innerHTML = '<p class="text-red-400 text-center py-4">Error loading jobs.</p>';
+        });
+    </script>
+</body>
+
+</html>

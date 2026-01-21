@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Our Services - Demo</title>
+    <!-- Google Fonts: Manrope -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d378b",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121520",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a1e2e",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(29, 55, 139, 0.05)',
+                        'hover': '0 10px 30px -5px rgba(29, 55, 139, 0.1)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom scrollbar for modern feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1d378b;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Navigation -->
+        <div class="layout-container flex w-full flex-col">
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e9ebf2] dark:border-slate-800 bg-white dark:bg-card-dark px-6 py-4 lg:px-20 sticky top-0 z-50">
+                <a href="../index.html" class="flex items-center gap-3">
+                    <div class="text-primary size-8 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl">globe_asia</span>
+                    </div>
+                    <h2 class="text-primary dark:text-white text-xl font-bold leading-tight tracking-tight">Demo</h2>
+                </a>
+                <div class="hidden lg:flex items-center gap-10">
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors"
+                        href="../index.html">Home</a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors"
+                        href="../job listing/code.html">Jobs</a>
+                    <a class="text-primary dark:text-white text-sm font-bold" href="code.html">Services</a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors"
+                        href="#">Employers</a>
+                    <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors"
+                        href="../Contact/code.html">Contact</a>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="alert('Logining...')"
+                        class="hidden sm:flex h-10 px-5 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        Log In
+                    </button>
+                    <button onclick="alert('Registering...')"
+                        class="flex h-10 px-5 items-center justify-center rounded-lg bg-primary text-white text-sm font-bold hover:bg-blue-800 transition-colors shadow-lg shadow-primary/20">
+                        Register
+                    </button>
+                </div>
+            </header>
+        </div>
+        <!-- Hero Section -->
+        <div class="w-full bg-white dark:bg-card-dark border-b border-slate-100 dark:border-slate-800">
+            <div class="max-w-[1280px] mx-auto px-6 py-16 lg:px-20 lg:py-24">
+                <div class="flex flex-col lg:flex-row gap-12 items-center">
+                    <div class="flex flex-col gap-6 flex-1 text-center lg:text-left">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary w-fit mx-auto lg:mx-0">
+                            <span class="material-symbols-outlined text-sm">verified</span>
+                            <span class="text-xs font-bold uppercase tracking-wide">ISO Certified Agency</span>
+                        </div>
+                        <h1
+                            class="text-4xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                            Expert Services for Your <span class="text-primary">Global Journey</span>
+                        </h1>
+                        <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            We don't just find jobs; we manage the entire transition. From complex visa documentation to
+                            your first night in a new city, Demo is your dedicated partner.
+                        </p>
+                    </div>
+                    <div
+                        class="flex-1 w-full max-w-[600px] aspect-video relative rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary/40 to-transparent z-10"></div>
+                        <img alt="Professional handshake close-up in a modern office meeting setting"
+                            class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB95sHwB5LBE325Rapt0oMxD7VcneFCUIlTEyx1YTTvN3KPAu8Jv0G0a3KaWUAOk_R7oHbaSiHq5nBf3_19HJbrDExbrL2kR9Bt4sVlT7bS1Z02hzweece6FxeVOGC7ruVioT-KLiJ57roOaTyrZCvBZylK8FQT2W65n26avFKOdy_HkV2N4pNfnBCyHX777bFocasPJBYtt_Vz5n1F1vjcH07gE0LskUEGcKlWpypskFBtxOkw6W-0nvNfR1nsk_NFZMD0uSsmBG_7" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Services Grid -->
+        <div class="flex-1 w-full py-20 px-6 lg:px-20 bg-background-light dark:bg-background-dark">
+            <div class="max-w-[1280px] mx-auto flex flex-col gap-16">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Comprehensive Support Suite</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Our services are designed to eliminate the stress of
+                        international relocation, allowing you to focus on your career growth.</p>
+                </div>
+                <!-- Custom Grid Layout for 5 items (3 top, 2 bottom centered) -->
+                <div class="flex flex-wrap justify-center gap-8">
+                    <!-- Card 1: Visa Processing -->
+                    <div
+                        class="group relative flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)] bg-white dark:bg-card-dark rounded-xl p-8 shadow-soft hover:shadow-hover transition-all duration-300 border border-transparent hover:border-primary/10 dark:border-slate-800 dark:hover:border-primary/30">
+                        <!-- Decorative top accent -->
+                        <div
+                            class="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="size-14 rounded-lg bg-primary/5 dark:bg-primary/20 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl">badge</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Visa Processing</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                            Full assistance with employment visas, stamping, and immigration clearance protocols
+                            tailored to specific Gulf countries.
+                        </p>
+                        <a class="inline-flex items-center text-primary text-sm font-bold group-hover:gap-2 gap-1 transition-all duration-300"
+                            href="#">
+                            Learn more <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                    <!-- Card 2: Ticketing & Travel -->
+                    <div
+                        class="group relative flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)] bg-white dark:bg-card-dark rounded-xl p-8 shadow-soft hover:shadow-hover transition-all duration-300 border border-transparent hover:border-primary/10 dark:border-slate-800 dark:hover:border-primary/30">
+                        <div
+                            class="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="size-14 rounded-lg bg-primary/5 dark:bg-primary/20 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl">flight_takeoff</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Ticketing &amp; Travel</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                            Complete flight booking arrangements and detailed itinerary management ensuring a smooth
+                            deployment from home to host country.
+                        </p>
+                        <a class="inline-flex items-center text-primary text-sm font-bold group-hover:gap-2 gap-1 transition-all duration-300"
+                            href="#">
+                            Learn more <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                    <!-- Card 3: Document Attestation -->
+                    <div
+                        class="group relative flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)] bg-white dark:bg-card-dark rounded-xl p-8 shadow-soft hover:shadow-hover transition-all duration-300 border border-transparent hover:border-primary/10 dark:border-slate-800 dark:hover:border-primary/30">
+                        <div
+                            class="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="size-14 rounded-lg bg-primary/5 dark:bg-primary/20 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl">verified</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Document Attestation</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                            Expert guidance on embassy attestation, apostille services, and educational certificate
+                            verification to meet legal requirements.
+                        </p>
+                        <a class="inline-flex items-center text-primary text-sm font-bold group-hover:gap-2 gap-1 transition-all duration-300"
+                            href="#">
+                            Learn more <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                    <!-- Card 4: Medical & Insurance -->
+                    <div
+                        class="group relative flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)] bg-white dark:bg-card-dark rounded-xl p-8 shadow-soft hover:shadow-hover transition-all duration-300 border border-transparent hover:border-primary/10 dark:border-slate-800 dark:hover:border-primary/30">
+                        <div
+                            class="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="size-14 rounded-lg bg-primary/5 dark:bg-primary/20 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl">medical_services</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Medical &amp; Insurance</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                            Coordinating mandatory pre-departure medical checkups and securing comprehensive travel and
+                            health insurance coverage.
+                        </p>
+                        <a class="inline-flex items-center text-primary text-sm font-bold group-hover:gap-2 gap-1 transition-all duration-300"
+                            href="#">
+                            Learn more <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                    <!-- Card 5: Accommodation Support -->
+                    <div
+                        class="group relative flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)] bg-white dark:bg-card-dark rounded-xl p-8 shadow-soft hover:shadow-hover transition-all duration-300 border border-transparent hover:border-primary/10 dark:border-slate-800 dark:hover:border-primary/30">
+                        <div
+                            class="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="size-14 rounded-lg bg-primary/5 dark:bg-primary/20 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl">apartment</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Accommodation Support</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                            Helping candidates find safe housing options or coordinating employer-provided camp
+                            accommodation upon arrival.
+                        </p>
+                        <a class="inline-flex items-center text-primary text-sm font-bold group-hover:gap-2 gap-1 transition-all duration-300"
+                            href="#">
+                            Learn more <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- CTA Section -->
+        <div class="w-full bg-slate-900 dark:bg-black py-20 px-6 lg:px-20 relative overflow-hidden">
+            <!-- Abstract Background Shapes -->
+            <div
+                class="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-500/10 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2">
+            </div>
+            <div
+                class="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between gap-10 relative z-10">
+                <div class="flex flex-col gap-4 text-center md:text-left max-w-2xl">
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Ready to start your
+                        journey?</h2>
+                    <p class="text-slate-300 text-lg">
+                        Get in touch with our consultants today. We'll handle the paperwork while you pack your bags.
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button
+                        class="h-14 px-8 rounded-xl bg-white text-primary text-base font-bold hover:bg-slate-100 transition-colors shadow-lg shadow-white/10 flex items-center gap-2">
+                        <span>Contact Consultants</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Footer -->
+        <footer
+            class="bg-white dark:bg-card-dark border-t border-slate-200 dark:border-slate-800 pt-16 pb-8 px-6 lg:px-20">
+            <div class="max-w-[1280px] mx-auto flex flex-col gap-12">
+                <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
+                    <div class="flex flex-col items-center md:items-start gap-4 max-w-xs text-center md:text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="text-primary size-6 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-2xl">globe_asia</span>
+                            </div>
+                            <h2 class="text-primary dark:text-white text-lg font-bold">Demo</h2>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Connecting talent with opportunity across
+                            the Gulf region since 2010.</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+                        <div class="flex flex-col gap-4 items-center md:items-start">
+                            <h4 class="font-bold text-slate-900 dark:text-white">Company</h4>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">About Us</a>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">Careers</a>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">Press</a>
+                        </div>
+                        <div class="flex flex-col gap-4 items-center md:items-start">
+                            <h4 class="font-bold text-slate-900 dark:text-white">Legal</h4>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">Privacy Policy</a>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">Terms of Service</a>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">Cookie Policy</a>
+                        </div>
+                        <div class="flex flex-col gap-4 items-center md:items-start">
+                            <h4 class="font-bold text-slate-900 dark:text-white">Support</h4>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">Help Center</a>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">Contact Us</a>
+                            <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white text-sm"
+                                href="#">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-px w-full bg-slate-100 dark:bg-slate-800"></div>
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <p class="text-slate-500 dark:text-slate-500 text-sm">© 2024 Demo Agency. All rights reserved.</p>
+                    <p class="text-slate-500 dark:text-slate-500 text-sm mt-1">Designed by Nema Technologies ❤️</p>
+                    <div class="flex gap-4">
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#">
+                            <div class="material-symbols-outlined" data-icon="LinkedinLogo">work</div>
+                            <!-- Placeholder mapping to LinkedIn visual if needed, using work as generic -->
+                        </a>
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#">
+                            <div class="material-symbols-outlined" data-icon="FacebookLogo">public</div>
+                        </a>
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#">
+                            <div class="material-symbols-outlined" data-icon="TwitterLogo">chat_bubble</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

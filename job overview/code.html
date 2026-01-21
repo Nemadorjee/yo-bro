@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Job Details - Demo</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d378b",
+                        "accent": "#f59e0b", // Gold/Amber
+                        "background-light": "#f9f9fb",
+                        "background-dark": "#0a0a0a",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a1a1a",
+                        "text-main": "#0f121a",
+                        "text-muted": "#556391",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white transition-colors duration-200">
+    <!-- Header -->
+    <header
+        class="sticky top-0 z-50 bg-white dark:bg-card-dark border-b border-[#e9ebf2] dark:border-gray-800 px-6 py-3 shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="text-primary size-8 flex items-center justify-center bg-primary/10 rounded-lg">
+                    <span class="material-symbols-outlined text-2xl">globe_asia</span>
+                </div>
+                <h2 class="text-text-main dark:text-white text-xl font-bold tracking-tight">Demo</h2>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-text-main dark:text-gray-300 hover:text-primary font-medium text-sm transition-colors"
+                    href="#">Jobs</a>
+                <a class="text-text-main dark:text-gray-300 hover:text-primary font-medium text-sm transition-colors"
+                    href="#">Employers</a>
+                <a class="text-text-main dark:text-gray-300 hover:text-primary font-medium text-sm transition-colors"
+                    href="#">Services</a>
+                <a class="text-text-main dark:text-gray-300 hover:text-primary font-medium text-sm transition-colors"
+                    href="#">Contact</a>
+            </nav>
+            <div class="flex gap-3">
+                <button
+                    class="hidden sm:flex items-center justify-center rounded-xl h-10 px-5 bg-transparent border border-gray-200 dark:border-gray-700 text-text-main dark:text-white text-sm font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                    Login
+                </button>
+                <button
+                    class="flex items-center justify-center rounded-xl h-10 px-5 bg-primary text-white text-sm font-bold shadow-md shadow-primary/20 hover:bg-primary/90 transition-colors">
+                    Post a Job
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <!-- Breadcrumbs -->
+        <nav class="flex items-center text-sm text-text-muted mb-6 overflow-x-auto whitespace-nowrap pb-2">
+            <a class="hover:text-primary transition-colors" href="#">Home</a>
+            <span class="mx-2 text-gray-300">/</span>
+            <a class="hover:text-primary transition-colors" href="#">Jobs</a>
+            <span class="mx-2 text-gray-300">/</span>
+            <a class="hover:text-primary transition-colors" href="#">Qatar</a>
+            <span class="mx-2 text-gray-300">/</span>
+            <span class="text-text-main dark:text-white font-medium">Civil Engineer</span>
+        </nav>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Column: Job Details -->
+            <div class="lg:col-span-8 space-y-6">
+                <!-- Job Header Card -->
+                <div
+                    class="bg-card-light dark:bg-card-dark rounded-2xl p-6 md:p-8 shadow-soft border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 hidden sm:block">
+                        <span
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-wider border border-accent/20">
+                            <span class="material-symbols-outlined text-sm filled">bolt</span> Urgent Hiring
+                        </span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <!-- Company Logo -->
+                        <div class="shrink-0">
+                            <div class="size-20 md:size-24 rounded-xl bg-white border border-gray-100 shadow-sm flex items-center justify-center p-2"
+                                data-alt="Al-Futtaim Construction Logo">
+                                <img alt="Company Logo" class="w-full h-full object-contain rounded-lg"
+                                    onerror="this.src='https://via.placeholder.com/80?text=AFC'"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBWwS7Z1BqB9zDDGrhbu8QMbskxEXZaXIfqP5H87l2lP6ULHq-M3Qa9r3ajsVC-eIX4tuIHUQG5tZen2UxtfsGc0M8ojygxYIEFshiAVMzXrM20kUHJGyONcdiS-icvhKuAot095f7HccLKRbjnF1V0GVM9N3xzDaI9vkjE4WE2txxKtXyNPrTc7Un_PWTtE0C3Kn0j93aVjoP3eTCtW0GIQ_-9_Lo2xEL5if9Oy2hrAm6i9cV9O9BUWkS93AXwkBaXlcMMvl3ys5U" />
+                            </div>
+                        </div>
+                        <!-- Title & Meta -->
+                        <div class="flex-1">
+                            <h1
+                                class="text-2xl md:text-3xl font-bold text-text-main dark:text-white leading-tight mb-2">
+                                Senior Civil Engineer</h1>
+                            <div
+                                class="flex flex-wrap items-center gap-y-2 gap-x-4 text-text-muted text-sm md:text-base mb-4">
+                                <div class="flex items-center gap-1.5 text-primary font-semibold">
+                                    <span class="material-symbols-outlined text-lg filled">verified</span>
+                                    Al-Futtaim Construction
+                                </div>
+                                <span class="hidden sm:inline w-1 h-1 rounded-full bg-gray-300"></span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-lg">location_on</span>
+                                    Doha, Qatar 🇶🇦
+                                </div>
+                                <span class="hidden sm:inline w-1 h-1 rounded-full bg-gray-300"></span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-lg">schedule</span>
+                                    Posted 2 days ago
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Quick Facts Grid -->
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-text-muted uppercase tracking-wide">Monthly
+                                Salary</span>
+                            <div class="font-bold text-text-main dark:text-white flex items-center gap-1">
+                                <span class="material-symbols-outlined text-primary text-xl">payments</span>
+                                $4k - $5k
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-text-muted uppercase tracking-wide">Contract</span>
+                            <div class="font-bold text-text-main dark:text-white flex items-center gap-1">
+                                <span class="material-symbols-outlined text-primary text-xl">contract</span>
+                                2 Years
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-text-muted uppercase tracking-wide">Visa Type</span>
+                            <div class="font-bold text-text-main dark:text-white flex items-center gap-1">
+                                <span class="material-symbols-outlined text-primary text-xl">badge</span>
+                                Work Visa
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span
+                                class="text-xs font-medium text-text-muted uppercase tracking-wide">Accommodation</span>
+                            <div class="font-bold text-text-main dark:text-white flex items-center gap-1">
+                                <span class="material-symbols-outlined text-primary text-xl">apartment</span>
+                                Provided
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- About The Role -->
+                <div
+                    class="bg-card-light dark:bg-card-dark rounded-2xl p-6 md:p-8 shadow-soft border border-gray-100 dark:border-gray-800">
+                    <h2 class="text-xl font-bold text-text-main dark:text-white mb-4 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                        About the Role
+                    </h2>
+                    <div class="prose prose-blue max-w-none text-text-muted dark:text-gray-400 leading-relaxed">
+                        <p class="mb-4">
+                            We are seeking an experienced Senior Civil Engineer to lead major infrastructure projects in
+                            Doha. The ideal candidate will have a strong background in structural engineering and
+                            project management within the Gulf region.
+                        </p>
+                        <p>
+                            You will be responsible for overseeing the entire construction lifecycle, ensuring that all
+                            engineering standards, quality checks, and safety regulations are strictly adhered to. This
+                            role requires close collaboration with architects, sub-contractors, and government
+                            regulatory bodies.
+                        </p>
+                    </div>
+                </div>
+                <!-- Responsibilities & Requirements Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Responsibilities -->
+                    <div
+                        class="bg-card-light dark:bg-card-dark rounded-2xl p-6 md:p-8 shadow-soft border border-gray-100 dark:border-gray-800 h-full">
+                        <h3 class="text-lg font-bold text-text-main dark:text-white mb-5 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">engineering</span>
+                            Key Responsibilities
+                        </h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">check_circle</span>
+                                <span class="text-sm leading-relaxed">Manage daily site operations and supervise junior
+                                    engineers.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">check_circle</span>
+                                <span class="text-sm leading-relaxed">Ensure projects are delivered on time and within
+                                    budget constraints.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">check_circle</span>
+                                <span class="text-sm leading-relaxed">Review technical drawings and facilitate necessary
+                                    adjustments.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">check_circle</span>
+                                <span class="text-sm leading-relaxed">Liaise with clients and consultants for project
+                                    updates.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">check_circle</span>
+                                <span class="text-sm leading-relaxed">Enforce strict HSE protocols across all active
+                                    sites.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Requirements -->
+                    <div
+                        class="bg-card-light dark:bg-card-dark rounded-2xl p-6 md:p-8 shadow-soft border border-gray-100 dark:border-gray-800 h-full">
+                        <h3 class="text-lg font-bold text-text-main dark:text-white mb-5 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">school</span>
+                            Requirements
+                        </h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">arrow_right</span>
+                                <span class="text-sm leading-relaxed">B.Sc. in Civil Engineering from an accredited
+                                    university.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">arrow_right</span>
+                                <span class="text-sm leading-relaxed">Minimum 8 years experience, with at least 3 years
+                                    in the GCC.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">arrow_right</span>
+                                <span class="text-sm leading-relaxed">UPDA / MMUP Certified (Grade A or B).</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">arrow_right</span>
+                                <span class="text-sm leading-relaxed">Proficiency in AutoCAD, Primavera P6, and MS
+                                    Office.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-text-muted dark:text-gray-400">
+                                <span class="material-symbols-outlined text-primary text-lg mt-0.5">arrow_right</span>
+                                <span class="text-sm leading-relaxed">Excellent English communication skills.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Benefits -->
+                <div
+                    class="bg-card-light dark:bg-card-dark rounded-2xl p-6 md:p-8 shadow-soft border border-gray-100 dark:border-gray-800">
+                    <h2 class="text-xl font-bold text-text-main dark:text-white mb-6 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                        Benefits &amp; Perks
+                    </h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div
+                            class="flex flex-col items-center justify-center p-4 rounded-xl bg-background-light dark:bg-black/20 border border-gray-100 dark:border-gray-700 text-center hover:border-primary/30 transition-colors">
+                            <div
+                                class="size-10 rounded-full bg-blue-50 dark:bg-blue-900/30 text-primary flex items-center justify-center mb-3">
+                                <span class="material-symbols-outlined">flight</span>
+                            </div>
+                            <span class="text-sm font-semibold text-text-main dark:text-white">Annual Air Ticket</span>
+                            <span class="text-xs text-text-muted mt-1">Round-trip to home</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center justify-center p-4 rounded-xl bg-background-light dark:bg-black/20 border border-gray-100 dark:border-gray-700 text-center hover:border-primary/30 transition-colors">
+                            <div
+                                class="size-10 rounded-full bg-green-50 dark:bg-green-900/30 text-green-600 flex items-center justify-center mb-3">
+                                <span class="material-symbols-outlined">health_and_safety</span>
+                            </div>
+                            <span class="text-sm font-semibold text-text-main dark:text-white">Full Medical</span>
+                            <span class="text-xs text-text-muted mt-1">Insurance provided</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center justify-center p-4 rounded-xl bg-background-light dark:bg-black/20 border border-gray-100 dark:border-gray-700 text-center hover:border-primary/30 transition-colors">
+                            <div
+                                class="size-10 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center mb-3">
+                                <span class="material-symbols-outlined">directions_car</span>
+                            </div>
+                            <span class="text-sm font-semibold text-text-main dark:text-white">Transportation</span>
+                            <span class="text-xs text-text-muted mt-1">Company vehicle</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center justify-center p-4 rounded-xl bg-background-light dark:bg-black/20 border border-gray-100 dark:border-gray-700 text-center hover:border-primary/30 transition-colors">
+                            <div
+                                class="size-10 rounded-full bg-orange-50 dark:bg-orange-900/30 text-orange-600 flex items-center justify-center mb-3">
+                                <span class="material-symbols-outlined">house</span>
+                            </div>
+                            <span class="text-sm font-semibold text-text-main dark:text-white">Housing</span>
+                            <span class="text-xs text-text-muted mt-1">Single accommodation</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center justify-center p-4 rounded-xl bg-background-light dark:bg-black/20 border border-gray-100 dark:border-gray-700 text-center hover:border-primary/30 transition-colors">
+                            <div
+                                class="size-10 rounded-full bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 flex items-center justify-center mb-3">
+                                <span class="material-symbols-outlined">verified_user</span>
+                            </div>
+                            <span class="text-sm font-semibold text-text-main dark:text-white">End of Service</span>
+                            <span class="text-xs text-text-muted mt-1">Gratuity pay</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center justify-center p-4 rounded-xl bg-background-light dark:bg-black/20 border border-gray-100 dark:border-gray-700 text-center hover:border-primary/30 transition-colors">
+                            <div
+                                class="size-10 rounded-full bg-red-50 dark:bg-red-900/30 text-red-600 flex items-center justify-center mb-3">
+                                <span class="material-symbols-outlined">lunch_dining</span>
+                            </div>
+                            <span class="text-sm font-semibold text-text-main dark:text-white">Duty Meals</span>
+                            <span class="text-xs text-text-muted mt-1">During shifts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Sticky Sidebar -->
+            <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+                <!-- CTA Card -->
+                <div
+                    class="bg-card-light dark:bg-card-dark rounded-2xl p-6 shadow-soft border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-medium text-text-muted">Job ID: GR-2024-884</span>
+                        <div
+                            class="flex items-center gap-1 text-xs font-bold text-red-500 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded">
+                            <span class="material-symbols-outlined text-sm">timer</span> 5 days left
+                        </div>
+                    </div>
+                    <button
+                        class="w-full flex items-center justify-center gap-2 bg-accent hover:bg-[#d97706] text-white font-bold text-lg h-14 rounded-xl shadow-lg shadow-accent/20 transition-all transform hover:scale-[1.02] active:scale-[0.98] mb-3">
+                        Apply Now
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                    <button
+                        class="w-full flex items-center justify-center gap-2 bg-transparent hover:bg-primary/5 text-primary border-2 border-primary/20 hover:border-primary font-bold text-base h-12 rounded-xl transition-all mb-6">
+                        <span class="material-symbols-outlined">bookmark_border</span>
+                        Save for Later
+                    </button>
+                    <div class="border-t border-gray-100 dark:border-gray-800 pt-4">
+                        <p class="text-center text-sm text-text-muted mb-3">Share this opportunity</p>
+                        <div class="flex justify-center gap-2">
+                            <button
+                                class="size-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+                                <span class="font-bold text-sm">in</span>
+                            </button>
+                            <button
+                                class="size-10 rounded-full bg-blue-400 text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+                                <span class="font-bold text-sm">tw</span>
+                            </button>
+                            <button
+                                class="size-10 rounded-full bg-green-500 text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+                                <span class="font-bold text-sm">wa</span>
+                            </button>
+                            <button
+                                class="size-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-300 transition-colors">
+                                <span class="material-symbols-outlined text-sm">link</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Recruiter Info -->
+                <div
+                    class="bg-card-light dark:bg-card-dark rounded-2xl p-6 shadow-soft border border-gray-100 dark:border-gray-800 flex items-center gap-4">
+                    <div class="size-12 rounded-full bg-gradient-to-br from-gray-200 to-gray-400 flex items-center justify-center overflow-hidden"
+                        data-alt="Recruiter profile picture">
+                        <img alt="Recruiter" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp8nXOp2zxqunx0pkVeyKVbkb7BAStP190mzuNkOVEWiKrZKeX2VaX-h35-iu4srtF9uoObEnQWImc4TkZUIgk_NTsgxdGKOIuKbtgBfJmA-HFz9pJkXaFrGD6RnBHFckV3mn3FSsB4IBhbXjdgDHZsj6wilBThs1YDWqFF1mv5CmZolikjNpFVR_h845JDCRjWa0Lha8_3hMAG4dE9kDm77b0TQ027aiLMlMzq9f_71QODrjbLdDbNPDqCR5l-Rrd4LIKc3u1ndD3" />
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-text-main dark:text-white">Posted by</p>
+                        <p class="text-xs text-text-muted">Sarah Jenkins</p>
+                        <p class="text-xs text-primary font-medium mt-0.5">HR Manager, Demo</p>
+                    </div>
+                    <button
+                        class="ml-auto p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-primary transition-colors">
+                        <span class="material-symbols-outlined">chat_bubble</span>
+                    </button>
+                </div>
+                <!-- Safe Recruitment Badge -->
+                <div class="bg-primary/5 rounded-xl p-4 border border-primary/10 flex gap-3 items-start">
+                    <span class="material-symbols-outlined text-primary text-xl">shield</span>
+                    <div>
+                        <p class="text-sm font-bold text-primary">Safe Recruitment</p>
+                        <p class="text-xs text-text-muted mt-1 leading-normal">
+                            We never ask for money for job offers. Report any suspicious activity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer spacer -->
+    <div class="h-20"></div>
+    <footer
+        class="bg-white dark:bg-card-dark border-t border-[#e9ebf2] dark:border-gray-800 py-8 text-center text-sm text-text-muted">
+        <p>© 2024 Demo. All rights reserved.</p>
+        <p class="mt-1">Designed by Nema Technologies ❤️</p>
+    </footer>
+</body>
+
+</html>

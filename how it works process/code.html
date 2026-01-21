@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>How It Works - Demo</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d378b",
+                        "accent": "#f59e0b",
+                        "background-light": "#ffffff",
+                        "background-dark": "#0a0a0a",
+                        "neutral-light": "#f3f4f6",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 2px;
+            background-color: #e5e7eb;
+            transform: translateY(-50%);
+            z-index: 0;
+            display: block;
+        }
+
+        .last-step::after {
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .step-connector::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 flex flex-col min-h-screen">
+    <!-- Navbar -->
+    <header
+        class="sticky top-0 z-50 w-full bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white shadow-md shadow-primary/20">
+                        <span class="material-symbols-outlined text-2xl">globe_asia</span>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Demo</span>
+                </div>
+                <nav class="hidden md:flex gap-8">
+                    <a class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-white transition-colors"
+                        href="#">Find Jobs</a>
+                    <a class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-white transition-colors"
+                        href="#">For Employers</a>
+                    <a class="text-sm font-semibold text-primary dark:text-white transition-colors" href="#">How It
+                        Works</a>
+                    <a class="text-sm font-semibold text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-white transition-colors"
+                        href="#">Contact</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <button
+                        class="hidden sm:flex h-10 items-center justify-center px-6 rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        Login
+                    </button>
+                    <button
+                        class="h-10 items-center justify-center px-6 rounded-lg bg-primary text-white text-sm font-bold shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all transform hover:scale-[1.02]">
+                        Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative pt-20 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-6">
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                Transparent Process
+            </div>
+            <h1
+                class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-6 max-w-4xl mx-auto leading-tight">
+                Your direct pathway to a <br class="hidden md:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">career in the
+                    Gulf</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                We've simplified international recruitment into four transparent milestones. No confusion, no hidden
+                steps—just a clear path to your new job.
+            </p>
+        </section>
+        <!-- Process Timeline Section -->
+        <section class="py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto">
+            <div class="relative">
+                <!-- Desktop Connection Line (Background) -->
+                <div
+                    class="hidden lg:block absolute top-[60px] left-[10%] right-[10%] h-[2px] bg-gray-100 dark:bg-gray-800 -z-10">
+                    <div class="h-full w-0 bg-primary/20 transition-all duration-1000" style="width: 75%"></div>
+                    <!-- Simulated progress -->
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 relative">
+                    <!-- Step 1 -->
+                    <div class="group relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                        <div class="relative mb-8">
+                            <div
+                                class="w-32 h-32 rounded-2xl bg-white dark:bg-neutral-800 border border-gray-100 dark:border-gray-700 shadow-xl shadow-gray-200/50 dark:shadow-none flex items-center justify-center group-hover:-translate-y-2 transition-transform duration-300 z-10 relative">
+                                <div
+                                    class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold text-sm shadow-sm border-2 border-white dark:border-neutral-800">
+                                    1</div>
+                                <span class="material-symbols-outlined text-5xl text-primary">person_add</span>
+                            </div>
+                            <!-- Mobile Line -->
+                            <div
+                                class="lg:hidden absolute h-12 w-[2px] bg-gray-200 dark:bg-gray-700 -bottom-10 left-1/2 -translate-x-1/2">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Register &amp; Create Profile
+                        </h3>
+                        <p class="text-gray-500 dark:text-gray-400 leading-relaxed text-sm">
+                            Create your verified account in minutes. Upload your CV, passport details, and skills to get
+                            matched instantly with top Gulf employers.
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="group relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                        <div class="relative mb-8">
+                            <div
+                                class="w-32 h-32 rounded-2xl bg-white dark:bg-neutral-800 border border-gray-100 dark:border-gray-700 shadow-xl shadow-gray-200/50 dark:shadow-none flex items-center justify-center group-hover:-translate-y-2 transition-transform duration-300 z-10 relative">
+                                <div
+                                    class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold text-sm shadow-sm border-2 border-white dark:border-neutral-800">
+                                    2</div>
+                                <span class="material-symbols-outlined text-5xl text-primary">video_camera_front</span>
+                            </div>
+                            <div
+                                class="lg:hidden absolute h-12 w-[2px] bg-gray-200 dark:bg-gray-700 -bottom-10 left-1/2 -translate-x-1/2">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Interview &amp; Selection</h3>
+                        <p class="text-gray-500 dark:text-gray-400 leading-relaxed text-sm">
+                            Attend scheduled interviews online or in-person. Track your application status and receive
+                            your official offer letter directly through the portal.
+                        </p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="group relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                        <div class="relative mb-8">
+                            <div
+                                class="w-32 h-32 rounded-2xl bg-white dark:bg-neutral-800 border border-gray-100 dark:border-gray-700 shadow-xl shadow-gray-200/50 dark:shadow-none flex items-center justify-center group-hover:-translate-y-2 transition-transform duration-300 z-10 relative">
+                                <div
+                                    class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold text-sm shadow-sm border-2 border-white dark:border-neutral-800">
+                                    3</div>
+                                <span class="material-symbols-outlined text-5xl text-primary">medical_services</span>
+                            </div>
+                            <div
+                                class="lg:hidden absolute h-12 w-[2px] bg-gray-200 dark:bg-gray-700 -bottom-10 left-1/2 -translate-x-1/2">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Medical &amp; Visa</h3>
+                        <p class="text-gray-500 dark:text-gray-400 leading-relaxed text-sm">
+                            We guide you through authorized medical centers. Once cleared, our team handles the complex
+                            visa stamping and embassy documentation.
+                        </p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="group relative flex flex-col items-center lg:items-start text-center lg:text-left">
+                        <div class="relative mb-8">
+                            <div
+                                class="w-32 h-32 rounded-2xl bg-gradient-to-br from-primary to-blue-900 text-white shadow-xl shadow-primary/30 flex items-center justify-center group-hover:-translate-y-2 transition-transform duration-300 z-10 relative">
+                                <div
+                                    class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold text-sm shadow-sm border-2 border-white dark:border-neutral-800">
+                                    4</div>
+                                <span class="material-symbols-outlined text-5xl">flight_takeoff</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Travel &amp; Onboarding</h3>
+                        <p class="text-gray-500 dark:text-gray-400 leading-relaxed text-sm">
+                            Receive your flight ticket and departure kit. Fly to your destination where our local
+                            representative will greet you for onboarding.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Trust & CTA Section -->
+        <section
+            class="bg-neutral-light dark:bg-neutral-900 py-20 px-4 sm:px-6 lg:px-8 mt-12 rounded-t-[3rem] shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.1)]">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Ready to start your journey?</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto">
+                    Join thousands of successful candidates who are now building their future in the Gulf.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16">
+                    <button
+                        class="w-full sm:w-auto h-14 px-8 rounded-xl bg-primary text-white text-base font-bold shadow-lg shadow-primary/30 hover:bg-primary/90 hover:shadow-primary/40 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                        <span>Register Now</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                    <button
+                        class="w-full sm:w-auto h-14 px-8 rounded-xl bg-white dark:bg-neutral-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-base font-bold hover:bg-gray-50 dark:hover:bg-neutral-700 transition-colors flex items-center justify-center">
+                        View Open Jobs
+                    </button>
+                </div>
+                <!-- Trust Indicators -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-10 border-t border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center justify-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 flex items-center justify-center">
+                            <span class="material-symbols-outlined">verified_user</span>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-bold text-gray-900 dark:text-white text-sm">Government Approved</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Licensed by Ministry of External Affairs
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-bold text-gray-900 dark:text-white text-sm">Zero Hidden Fees</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Transparent pricing structure</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 flex items-center justify-center">
+                            <span class="material-symbols-outlined">support_agent</span>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-bold text-gray-900 dark:text-white text-sm">24/7 Support</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Help whenever you need it</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-white dark:bg-neutral-900 py-8 border-t border-gray-100 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-gray-400 dark:text-gray-600">© 2023 Demo. All rights reserved.</p>
+            <p class="text-sm text-gray-400 dark:text-gray-600 mt-2">Designed by Nema Technologies ❤️</p>
+        </div>
+    </footer>
+</body>
+
+</html>
